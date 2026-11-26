@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Thiệp mời — mọi kích thước tính theo đơn vị thiết kế (khung rộng 1186).
+   --u = 1 đơn vị thiết kế. Trên iPhone 18 Pro Max (440pt) thiệp hiển thị
+   đúng tỉ lệ bản Figma; máy nhỏ/lớn hơn sẽ co giãn đều. Trên máy tính,
+   thiệp rộng tối đa 480px và nằm giữa màn hình.
+   ========================================================================== */
+
+.inv-page {
+  min-height: 100dvh;
+  background: #e7eef6;
+  display: flex;
+  justify-content: center;
+}
+
+.inv {
+  --w: min(100vw, 480px);
+  --u: calc(var(--w) / 1186);
+  --navy: #24324f;
+  --ink: #141414;
+  --sky: #8bc1f0;
+  --cream: #fbf8f3;
+
+  width: var(--w);
+  min-height: calc(2577 * var(--u));
+  color: var(--ink);
+  font-family: 'Almendra', 'Alegreya', Georgia, serif; /* Alegreya: bù chữ có dấu tiếng Việt */
+  font-weight: 400;
+  background: var(--cream);
+
+  /* Khung viền: lấy từ ảnh nền /bg.jpg, phần cạnh trái/phải lặp lại theo chiều dọc
+     để thiệp dài ra (khi mở phần RSVP) mà khung không bị méo */
+  border-style: solid;
+  border-width: calc(165 * var(--u)) calc(96 * var(--u)) calc(167 * var(--u)) calc(95 * var(--u));
+  border-image-source: url('/bg.png');
+  border-image-slice: 6.4% 8.1% 6.5% 8.0% fill;
+  border-image-repeat: stretch round;
+
+  /* nội dung bắt đầu ở x = 178, kết thúc ở x = 1010 (theo thiết kế) */
+  padding: 0 calc(80 * var(--u)) calc(26 * var(--u)) calc(83 * var(--u));
+  position: relative;
+}
+
+@media (min-width: 520px) {
+  .inv-page { padding: 32px 0; }
+  .inv { box-shadow: 0 30px 80px -40px rgba(36, 50, 79, .45); }
+}
+
+/* ---------- Lời chào ---------- */
+.inv-greet {
+  margin: calc(48 * var(--u)) 0 0 calc(29 * var(--u));
+  font-size: calc(42.5 * var(--u));
+  line-height: calc(57 * var(--u));
+}
+.inv-greet strong { font-weight: 700; }
+
+/* ---------- Logo ---------- */
+.inv-logo {
+  display: block;
+  width: calc(690 * var(--u));
+  height: auto;
+  margin: calc(28 * var(--u)) auto 0;
+}
+
+.inv-celebrate {
+  margin-top: calc(31 * var(--u));
+  text-align: center;
+  font-size: calc(41 * var(--u));
+  line-height: 1.2;
+}
+.inv-celebrate strong {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.inv-intro {
+  margin-top: calc(67 * var(--u));
+  text-align: center;
+  font-size: calc(37.6 * var(--u));
+  line-height: calc(47 * var(--u));
+}
+.inv-intro span { display: block; white-space: nowrap; }
+
+/* ---------- Ngày / giờ / địa điểm ---------- */
+.inv-details {
+  margin-top: calc(38 * var(--u));
+  display: grid;
+  grid-template-columns: calc(190 * var(--u)) 1fr;
+  column-gap: calc(55 * var(--u));
+  row-gap: calc(33 * var(--u));
+  align-items: start;
+}
+.inv-label {
+  height: calc(64 * var(--u));
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: calc(36.5 * var(--u));
+}
+.inv-value {
+  min-height: calc(64 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: calc(37.6 * var(--u));
+  line-height: 1.15;
+}
+.inv-value b { font-weight: 700; }
+.inv-value .sub {
+  font-size: calc(32 * var(--u));
+  margin-top: calc(4 * var(--u));
+}
+.inv-link {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  font-size: calc(22 * var(--u));
+  margin-top: calc(6 * var(--u));
+  color: var(--ink);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.inv-link:active { opacity: .6; }
+
+/* ---------- Timeline ---------- */
+.inv-tl-head {
+  margin-top: calc(89 * var(--u));
+  display: flex;
+  align-items: center;
+}
+.inv-tl-head::before,
+.inv-tl-head::after {
+  content: '';
+  flex: 1;
+  height: calc(3 * var(--u));
+  background: var(--ink);
+}
+.inv-tl-head span {
+  width: calc(301 * var(--u));
+  height: calc(64 * var(--u));
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: calc(38 * var(--u));
+}
+
+.inv-tl {
+  margin-top: calc(26 * var(--u));
+  list-style: none;
+  padding: 0;
+}
+.inv-tl li {
+  font-size: calc(32 * var(--u));
+  line-height: calc(54 * var(--u));
+  white-space: nowrap;
+}
+.inv-tl li .t { font-size: calc(30 * var(--u)); }
+.inv-tl li.hl .l {
+  font-weight: 700;
+  font-size: calc(43.5 * var(--u));
+}
+
+/* ---------- RSVP ---------- */
+.inv-rsvp {
+  margin: calc(37 * var(--u)) calc(-30 * var(--u)) 0;
+  min-height: calc(446 * var(--u));
+  border: calc(2.5 * var(--u)) solid #1a1a1a;
+  padding: calc(56 * var(--u)) calc(56 * var(--u)) calc(60 * var(--u));
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+.inv-rsvp h2 {
+  font-weight: 700;
+  font-size: calc(96 * var(--u));
+  line-height: 1;
+  margin: 0;
+}
+.inv-rsvp .q {
+  margin-top: calc(34 * var(--u));
+  font-size: calc(38 * var(--u));
+  line-height: 1.25;
+}
+.inv-rsvp .note {
+  margin-top: calc(18 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: 1.3;
+  color: #3d3d3d;
+}
+.inv-btns {
+  margin-top: calc(36 * var(--u));
+  display: grid;
+  gap: calc(20 * var(--u));
+}
+.inv-btn {
+  appearance: none;
+  border: calc(2.5 * var(--u)) solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: calc(36 * var(--u));
+  padding: calc(18 * var(--u)) calc(24 * var(--u));
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+}
+.inv-btn:active { transform: scale(.98); }
+.inv-btn.primary { background: var(--navy); color: var(--cream); }
+.inv-btn:disabled { opacity: .5; }
+.inv-textlink {
+  margin-top: calc(30 * var(--u));
+  background: none;
+  border: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #555;
+  cursor: pointer;
+}
+.inv-input {
+  margin-top: calc(26 * var(--u));
+  width: 100%;
+  border: 0;
+  border-bottom: calc(2.5 * var(--u)) solid var(--navy);
+  background: transparent;
+  font-family: inherit;
+  font-size: max(16px, calc(38 * var(--u))); /* >=16px để iPhone không tự phóng to */
+  padding: calc(12 * var(--u)) 0;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+}
+.inv-input::placeholder { color: #9a9a9a; }
+
+.inv-ticket {
+  margin: calc(34 * var(--u)) auto 0;
+  width: calc(560 * var(--u));
+  height: auto;
+  display: block;
+  border: calc(2 * var(--u)) solid var(--navy);
+  background: #fff;
+}
+.inv-done-title {
+  margin-top: calc(26 * var(--u));
+  font-weight: 700;
+  font-size: calc(54 * var(--u));
+  color: var(--navy);
+}
+.inv-error { margin-top: calc(18 * var(--u)); color: #b42318; font-size: calc(28 * var(--u)); }
+
+@keyframes inv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.inv-pulse { animation: inv-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .inv-pulse { animation: none; } }
